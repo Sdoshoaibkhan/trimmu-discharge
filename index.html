@@ -240,7 +240,7 @@ function render(){
       var pos=(ind===0&&act===0)?'Closed (Nil) — Non-perennial':(act>=ind?'<span class="ok">Full indent</span>':'<span class="short">'+fmt(ind-act)+' cusecs short</span>');
       return '<tr><td>'+c[0]+'</td><td>'+fmt(ind)+'</td><td>'+fmt(act)+'</td><td>'+pos+'</td></tr>';
     }).join('');
-    document.getElementById('canalNote').textContent='Normal days: discharge as of 6:00 AM.';
+    document.getElementById('canalNote').textContent='';
   } else {
     document.getElementById('canalHead').innerHTML='<tr><th>Canal</th><th>Average Daily Indent (cusecs)</th><th>Average Daily Actual (cusecs)</th><th>Supplied</th></tr>';
     document.getElementById('canalRows').innerHTML=canals.map(function(c){

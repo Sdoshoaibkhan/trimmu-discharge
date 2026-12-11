@@ -57,7 +57,6 @@
 </head>
 <body>
 
-<div id="dateHint" style="position:fixed;top:10px;right:12px;z-index:50;background:rgba(31,78,121,.92);color:#fff;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:bold">Password: today&rsquo;s date (DDMMYYYY)</div>
 <div id="lock">
   <p class="note" style="font-size:14px;line-height:1.5"><b>Punjab Irrigation Department</b><br>Multan Zone<br>Trimmu Canal Circle<br>Trimmu Headworks Division</p>
   <h2>Trimmu Headworks</h2>
@@ -155,7 +154,6 @@ function unlock(){
     return;
   }
   document.getElementById('lock').classList.add('hidden');
-  document.getElementById('dateHint').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
     var latest=DATA.length?DATA[DATA.length-1].date:fmtDate(new Date());
     document.getElementById('fromPick').value=latest;

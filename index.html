@@ -155,6 +155,7 @@ function unlock(){
     return;
   }
   document.getElementById('lock').classList.add('hidden');
+  document.getElementById('dateHint').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
     var latest=DATA.length?DATA[DATA.length-1].date:fmtDate(new Date());
     document.getElementById('fromPick').value=latest;

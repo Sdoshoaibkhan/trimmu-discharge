@@ -53,6 +53,14 @@
     #printHead .sub{font-size:12px}
     #printHead .title{font-size:18px;font-weight:bold;margin-top:8px;color:#1f4e79}
   }
+
+  #printBtn{background:#1f4e79}
+  #watermark,#printFooter{display:none}
+  @media print{
+    #watermark{display:block;position:fixed;top:42%;left:0;right:0;text-align:center;font-size:54px;font-weight:bold;color:rgba(31,78,121,.10);transform:rotate(-28deg);z-index:0;pointer-events:none}
+    #printFooter{display:block;position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:11px;color:#16324a;border-top:1px solid #b8c7da;padding-top:4px;background:#fff}
+    #printBtn{display:none !important}
+  }
 </style>
 </head>
 <body>
@@ -70,6 +78,8 @@
 </div>
 
 <div id="app" class="hidden">
+<div id="watermark">Trimmu Headworks</div>
+<div id="printFooter">Reference: Trimmu Headworks Discharge Record | Punjab Irrigation Department | Developed by SDO Shoaib Sohrab Khan</div>
 <header>
   <p style="font-size:17px;font-weight:bold;margin:0">Punjab Irrigation Department</p>
   <p style="margin:2px 0 0">Multan Zone &nbsp;|&nbsp; Trimmu Canal Circle &nbsp;|&nbsp; Trimmu Headworks Division</p>
@@ -91,6 +101,7 @@
     <button class="per" data-p="week" onclick="setPeriod(this)">Week</button>
     <button class="per" data-p="month" onclick="setPeriod(this)">Month</button>
     <button class="per" data-p="year" onclick="setPeriod(this)">Year</button>
+    <button id="printBtn" onclick="printViewer()">Print (A4)</button>
   </div>
 
 
@@ -162,6 +173,13 @@ function unlock(){
     render();
 }
 document.getElementById('pwd').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
+
+function printViewer(){
+  var now=new Date();
+  var meta=document.getElementById('printMeta');
+  if(meta)meta.textContent='Reference: Trimmu Headworks Discharge Record | Printed: '+now.toLocaleString('en-GB')+' | Developed by SDO Shoaib Sohrab Khan';
+  window.print();
+}
 function fmtDate(d){
   var m=('0'+(d.getMonth()+1)).slice(-2), day=('0'+d.getDate()).slice(-2);
   return d.getFullYear()+'-'+m+'-'+day;

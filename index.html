@@ -237,7 +237,7 @@ function render(){
     var keys=['ts','hav','ran'];
     document.getElementById('canalRows').innerHTML=canals.map(function(c,i){
       var ind=rows[0][c[1]],act=rows[0][c[2]];
-      var pos=(ind===0&&act===0)?'Closed (Nil) — Non-perennial':(act>=ind?'<span class="ok">Full indent</span>':'<span class="short">'+fmt(ind-act)+' cusecs short</span>');
+      var pos=(ind===0&&act===0)?'Closed (Nil)':(act>=ind?'<span class="ok">Full indent</span>':'<span class="short">'+fmt(ind-act)+' cusecs short</span>');
       return '<tr><td>'+c[0]+'</td><td>'+fmt(ind)+'</td><td>'+fmt(act)+'</td><td>'+pos+'</td></tr>';
     }).join('');
     document.getElementById('canalNote').textContent='';
